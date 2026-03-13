@@ -16,54 +16,57 @@
 
         <main class="main-content">
             <section class="task-input-section">
-                <form id="taskForm" class="task-form">
+                <form id="taskForm" class="task-form" aria-label="Formulario para agregar tareas">
                     <div class="input-group">
-                        <input 
-                            type="text" 
-                            id="taskInput" 
-                            placeholder="¿Qué necesitas hacer hoy?" 
+                        <label for="taskInput" class="visually-hidden">Descripción de la tarea</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="¿Qué necesitas hacer hoy?"
                             class="task-input"
+                            maxlength="140"
                             required
                         >
-                        <select id="prioritySelect" class="priority-select">
+                        <label for="prioritySelect" class="visually-hidden">Prioridad</label>
+                        <select id="prioritySelect" class="priority-select" aria-label="Seleccionar prioridad">
                             <option value="low">Baja</option>
                             <option value="medium" selected>Media</option>
                             <option value="high">Alta</option>
                         </select>
-                        <button type="submit" class="add-btn">
-                            <span>+</span>
+                        <button type="submit" class="add-btn" aria-label="Agregar tarea" title="Agregar tarea">
+                            <span aria-hidden="true">+</span>
                         </button>
                     </div>
                 </form>
             </section>
 
-            <section class="filter-section">
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">Todas</button>
-                    <button class="filter-btn" data-filter="active">Activas</button>
-                    <button class="filter-btn" data-filter="completed">Completadas</button>
+            <section class="filter-section" aria-label="Filtros de tareas">
+                <div class="filter-buttons" role="group" aria-label="Filtrar tareas">
+                    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+                    <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Activas</button>
+                    <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completadas</button>
                 </div>
-                <div class="stats">
+                <div class="stats" aria-live="polite">
                     <span id="taskCount">0 tareas</span>
                 </div>
             </section>
 
-            <section class="tasks-section">
+            <section class="tasks-section" aria-label="Listado de tareas">
                 <ul id="taskList" class="task-list">
                     <!-- Las tareas se agregarán dinámicamente aquí -->
                 </ul>
                 <div id="emptyState" class="empty-state">
-                    <div class="empty-icon">📋</div>
+                    <div class="empty-icon" aria-hidden="true">📋</div>
                     <p>No hay tareas aún. ¡Agrega tu primera tarea!</p>
                 </div>
             </section>
         </main>
 
         <footer class="footer">
-            <button id="clearCompleted" class="clear-btn">
+            <button id="clearCompleted" class="clear-btn" type="button">
                 Eliminar Completadas
             </button>
-            <div class="progress-bar">
+            <div class="progress-bar" aria-label="Progreso de tareas">
                 <div id="progressFill" class="progress-fill"></div>
             </div>
         </footer>
