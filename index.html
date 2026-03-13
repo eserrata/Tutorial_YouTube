@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Diarias</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 Mis Tareas Diarias</h1>
+            <p class="date" id="currentDate"></p>
+        </header>
+
+        <main class="main-content">
+            <section class="task-input-section">
+                <form id="taskForm" class="task-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            placeholder="¿Qué necesitas hacer hoy?" 
+                            class="task-input"
+                            required
+                        >
+                        <select id="prioritySelect" class="priority-select">
+                            <option value="low">Baja</option>
+                            <option value="medium" selected>Media</option>
+                            <option value="high">Alta</option>
+                        </select>
+                        <button type="submit" class="add-btn">
+                            <span>+</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="active">Activas</button>
+                    <button class="filter-btn" data-filter="completed">Completadas</button>
+                </div>
+                <div class="stats">
+                    <span id="taskCount">0 tareas</span>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <ul id="taskList" class="task-list">
+                    <!-- Las tareas se agregarán dinámicamente aquí -->
+                </ul>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>No hay tareas aún. ¡Agrega tu primera tarea!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <button id="clearCompleted" class="clear-btn">
+                Eliminar Completadas
+            </button>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
